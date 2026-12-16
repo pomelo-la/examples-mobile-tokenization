@@ -1,0 +1,14 @@
+name: Snyk Auto-Merge
+
+on:
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  snyk-auto-merge:
+    uses: pomelo-la/reusable-github-workflows/.github/workflows/snyk-auto-merge.yml@main
+    with:
+      target_branch: develop
+    secrets:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
